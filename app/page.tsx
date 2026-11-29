@@ -35,7 +35,8 @@ export default function HalamanGadai() {
     const { data, error } = await supabase
       .from('surat_bukti_gadai')
       .select('*')
-      .order('created_at', { ascending: false });
+      .order('tanggal_jatuh_tempo', { ascending: true })
+      .order('created_at', { ascending: true });
 
     if (!error && data) {
       setDaftarGadai(data);
